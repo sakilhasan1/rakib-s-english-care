@@ -33,7 +33,6 @@
 <body class="antialiased selection:bg-amber-400 selection:text-slate-900">
 
   <!-- Top Navbar -->
-    <!-- Top Navbar -->
   <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5">
@@ -74,7 +73,6 @@
       <a href="#faq" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="block py-2 px-3 rounded-lg hover:bg-slate-800 hover:text-amber-400">সাধারণ প্রশ্ন</a>
     </div>
   </header>
-
 
   <!-- Hero Section -->
   <section class="hero-gradient text-white pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
@@ -385,7 +383,7 @@
     const SITE_CONFIG = {
       whatsappNumber: "8801308275350", // আপনার WhatsApp নম্বর (880 সহ)
       bkashNumber: "01308275350",      // আপনার বিকাশ পার্সোনাল নম্বর
-      nagadNumber: "0180000000",      // আপনার নগদ পার্সোনাল নম্বর
+      nagadNumber: "01800000000",      // আপনার নগদ পার্সোনাল নম্বর
       promoCode: "RAKIB20",            // ডিসকাউন্ট কুপন কোড
       promoDiscountPercent: 20,        // কুপন ব্যবহার করলে কত % ছাড় পাবেন
       enableZoomCourses: false         // পরবর্তীতে Zoom লাইভ ক্লাস চালু করলে এটি true করে দিন
@@ -474,19 +472,19 @@
         tag: "Free Lesson 01",
         title: "ইংরেজি শেখার সঠিক শুরু ও বেসিক বাক্য গঠন",
         desc: "কীভাবে গ্রামারের ভয় ছাড়াই দৈনন্দিন ইংরেজি বাক্য তৈরি করবেন তার সহজ ধারণা।",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" // এখানে আপনার ইউটিউব embed লিংক বসান
+        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
       },
       {
         tag: "Free Lesson 02",
         title: "Tense মুখস্থ না করে সহজে ব্যবহারের কৌশল",
         desc: "বাস্তব জীবনের উদাহরণ দিয়ে Present ও Past Tense-এর সহজ ব্যবহার।",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" // এখানে আপনার দ্বিতীয় ডেমো ভিডিওর embed লিংক বসান
+        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
       },
       {
         tag: "Free Lesson 03",
         title: "দৈনন্দিন কথোপকথনে ২০টি স্মার্ট ইংরেজি বাক্য",
         desc: "প্রতিদিন ব্যবহার হয় এমন গুরুত্বপূর্ণ ইংরেজি এক্সপ্রেশন ও উচ্চারণ।",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" // এখানে আপনার তৃতীয় ডেমো ভিডিওর embed লিংক বসান
+        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
       }
     ];
 
@@ -752,8 +750,11 @@
       document.getElementById("nagad-number-display").textContent = SITE_CONFIG.nagadNumber;
       document.getElementById("hero-promo-display").textContent = SITE_CONFIG.promoCode;
 
+      const zoomBtn = document.getElementById("zoom-filter-btn");
       if (SITE_CONFIG.enableZoomCourses) {
-        document.getElementById("zoom-filter-btn").classList.remove("hidden");
+        zoomBtn.classList.remove("hidden");
+      } else {
+        zoomBtn.classList.add("hidden");
       }
 
       renderCourses("all");
